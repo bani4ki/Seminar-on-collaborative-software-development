@@ -1,0 +1,6 @@
+Package: Seminar
+Type: Package
+Title: Package for Seminar on collaborative software development
+Version: 0.0.1.0
+Encoding: UTF-8
+Config/roxygen2/version: 8.1.2
