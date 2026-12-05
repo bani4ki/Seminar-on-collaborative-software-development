@@ -1,0 +1,10 @@
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+.Renviron
+*.txt
+.env
+node_modules/
+dist/
+.DS_Store
