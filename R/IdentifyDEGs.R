@@ -57,7 +57,8 @@ CreateDDS <- function(counts, samples){
 #' @param FDR_treshold FDR cutoff value for DEGs
 #' @return Dataframe of the DEGs before cutoff with their logFC, logCPM, F, PValue and FDR values.
 #' @examples 
-#' IdentifyDEGs("./data/E-MTAB-2523_sample table.txt", "./data/E-MTAB-2523.counts.txt")#' @importFrom DESeq2 DESeqDataSetFromMatrix
+#' IdentifyDEGs("./data/E-MTAB-2523_sample table.txt", "./data/E-MTAB-2523.counts.txt")
+#' @import edgeR
 #' @export
 IdentifyDEGs <- function(path_to_samples, path_to_counts, logFC_treshold = 1, FDR_treshold = 0.05){
   samples = ImportCountData(path_to_samples)
@@ -80,4 +81,4 @@ IdentifyDEGs <- function(path_to_samples, path_to_counts, logFC_treshold = 1, FD
 
 
 #topRes = IdentifyDEGs("./data/E-MTAB-2523_sample table.txt", "./data/E-MTAB-2523.counts.txt")
-#topRes
+
