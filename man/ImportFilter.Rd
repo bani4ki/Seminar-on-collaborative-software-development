@@ -4,13 +4,15 @@
 \alias{ImportFilter}
 \title{ImportFilter}
 \usage{
-ImportFilter(path_to_dataset)
+ImportFilter(path_to_dataset, cpm_treshold = 2)
 }
 \arguments{
 \item{path_to_dataset}{Path to the dataset on the computer}
+
+\item{cpm_treshold}{CPM minimal treshold of gene counts to keep from raw counts}
 }
 \value{
-Dataframe with filtered genes and counts
+Matrix with filtered genes and counts, with read IDs as rownames
 }
 \description{
 Imports an RNA-seq dataset and filters low-expressed genes
