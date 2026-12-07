@@ -8,8 +8,7 @@
 #' @return An enrichResult object with the enriched KEGG pathways
 #' @export
 #' @examples
-#' \dontrun{
-#' run_kegg(deg$SYMBOL, universe = res$SYMBOL)}
+#' run_kegg(deg$SYMBOL, universe = res$SYMBOL)
 run_kegg<- function(genes, universe) {
   gene_ids<- convert_ids(genes)$ENTREZID
   universe_ids<- convert_ids(universe)$ENTREZID
