@@ -1,8 +1,18 @@
 Package: Seminar
 Type: Package
 Title: Package for Seminar on collaborative software development
+Authors@R: c(
+    person("Yana", "Atanasova", role = c("aut", "cre"), email = "a24yanat@student.his.se"),
+    person("Julia", "Hoffmann", role = "aut", email = "b24julho@student.his.se"))
 Version: 0.0.1.0
 Encoding: UTF-8
 Config/roxygen2/version: 8.1.2
 Imports: 
     limma
+    clusterProfiler,
+    DESeq2,
+    edgeR,
+    enrichplot,
+    ggplot2,
+    openxlsx,
+    org.Hs.eg.db
