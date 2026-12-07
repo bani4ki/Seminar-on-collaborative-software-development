@@ -4,12 +4,12 @@
 \alias{ImportFilter}
 \title{ImportFilter}
 \usage{
-ImportFilter(path_to_dataset, cpm_treshold = 2)
+ImportFilter(path_to_dataset, cpm_threshold = 2)
 }
 \arguments{
 \item{path_to_dataset}{Path to the dataset on the computer}
 
-\item{cpm_treshold}{CPM minimal treshold of gene counts to keep from raw counts}
+\item{cpm_threshold}{CPM minimal threshold of gene counts to keep from raw counts}
 }
 \value{
 Matrix with filtered genes and counts, with read IDs as rownames

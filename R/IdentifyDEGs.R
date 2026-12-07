@@ -8,44 +8,12 @@
 #' ImportCountData("./data/E-MTAB-2523_sample table.txt")
 #' @export
 ImportCountData <- function(path_to_dataset, id_col = 'sample'){
-  rownames(samples) <- samples[[id_col]]
   samples = read.delim(path_to_dataset)
+  rownames(samples) <- samples[[id_col]]
   samples$sex = factor(samples$sex)
   samples$disease = factor(samples$disease, levels = c("normal", "carcinoma"))
   samples$individual = factor(samples$individual)
   return(samples)
-}
-
-#' CreateDDS
-#'
-#' Creates a DESeq2 dataset from counts and counts data 
-#' @param counts Counts matrix where row names are gene IDs
-#' @param samples Dataframe containing sample data and groups
-#' @return DESeq2 dataset where the groups are diseased vs healthy and the design uses paired samples
-#' @examples 
-#' CreateDDS(counts, samples)
-#' @importFrom DESeq2 DESeqDataSetFromMatrix
-#' @export
-CreateDDS <- function(counts, samples){
-  stopifnot(ncol(counts)==nrow(samples))
-  dds <- DESeqDataSetFromMatrix(counts, samples, design = ~individual+disease )
-  return(dds)
-}
-
-#' CreateDDS
-#'
-#' Creates a DESeq2 dataset from counts and counts data 
-#' @param counts Counts matrix where row names are gene IDs
-#' @param samples Dataframe containing sample data and groups
-#' @return DESeq2 dataset where the groups are diseased vs healthy and the design uses paired samples
-#' @examples 
-#' CreateDDS(counts, samples)
-#' @importFrom DESeq2 DESeqDataSetFromMatrix
-#' @export
-CreateDDS <- function(counts, samples){
-  stopifnot(ncol(counts)==nrow(samples))
-  dds <- DESeqDataSetFromMatrix(counts, samples, design = ~individual+disease )
-  return(dds)
 }
 
 #' IdentifyDEGs
@@ -53,16 +21,18 @@ CreateDDS <- function(counts, samples){
 #' Creates a dataframe of the top differentially expressed genes regarding logFC and FDR
 #' @param path_to_samples Path to the dataset containing sample data on the computer
 #' @param path_to_counts Path to the dataset containing counts on the computer
-#' @param logFC_treshold logFC cutoff value for DEGs
-#' @param FDR_treshold FDR cutoff value for DEGs
+#' @param logFC_threshold logFC cutoff value for DEGs
+#' @param FDR_threshold FDR cutoff value for DEGs
 #' @return Dataframe of the DEGs before cutoff with their logFC, logCPM, F, PValue and FDR values.
 #' @examples 
 #' IdentifyDEGs("./data/E-MTAB-2523_sample table.txt", "./data/E-MTAB-2523.counts.txt")
 #' @import edgeR
 #' @export
-IdentifyDEGs <- function(path_to_samples, path_to_counts, logFC_treshold = 1, FDR_treshold = 0.05){
+IdentifyDEGs <- function(path_to_samples, path_to_counts, logFC_threshold = 1, FDR_threshold = 0.05){
   samples = ImportCountData(path_to_samples)
   counts = ImportFilter(path_to_counts)
+  stopifnot(ncol(counts) == nrow(samples))
+  stopifnot(all(colnames(counts) == samples$sample))
   dge <- DGEList(counts)
   dge <- calcNormFactors(dge)
   designDF <- data.frame(Treatment = samples$disease, Pair = samples$individual)
@@ -74,11 +44,16 @@ IdentifyDEGs <- function(path_to_samples, path_to_counts, logFC_treshold = 1, FD
     levels = design
   )
   qlfRes <- glmQLFTest(fit, contrast = contrastMat)
-  topRes <- topTags(qlfRes, n = nrow(fit$counts))
-  topRes <- subset(topRes$table, abs(logFC) > logFC_treshold & FDR < FDR_treshold)
-  return(topRes)
+  allRes <- topTags(qlfRes, n = Inf)$table
+  allRes <- data.frame(symbol = rownames(allRes), allRes, row.names = NULL)
+  topRes <- subset(allRes, abs(logFC) > logFC_threshold & FDR < FDR_threshold)
+  rownames(topRes) <- NULL
+  return(list(all = allRes, top = topRes))
+  topRes <- subset(allRes, abs(logFC) > logFC_threshold & FDR < FDR_threshold)
+  return(list(all = allRes, top = topRes))
 }
 
 
-#topRes = IdentifyDEGs("./data/E-MTAB-2523_sample table.txt", "./data/E-MTAB-2523.counts.txt")
-
+#res <- IdentifyDEGs("./data/E-MTAB-2523_sample table.txt", "./data/E-MTAB-2523.counts.txt")
+#allGenes <- res$all
+#topGenes <- res$top

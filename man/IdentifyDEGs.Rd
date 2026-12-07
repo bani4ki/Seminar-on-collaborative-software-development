@@ -7,8 +7,8 @@
 IdentifyDEGs(
   path_to_samples,
   path_to_counts,
-  logFC_treshold = 1,
-  FDR_treshold = 0.05
+  logFC_threshold = 1,
+  FDR_threshold = 0.05
 )
 }
 \arguments{
@@ -16,9 +16,9 @@ IdentifyDEGs(
 
 \item{path_to_counts}{Path to the dataset containing counts on the computer}
 
-\item{logFC_treshold}{logFC cutoff value for DEGs}
+\item{logFC_threshold}{logFC cutoff value for DEGs}
 
-\item{FDR_treshold}{FDR cutoff value for DEGs}
+\item{FDR_threshold}{FDR cutoff value for DEGs}
 }
 \value{
 Dataframe of the DEGs before cutoff with their logFC, logCPM, F, PValue and FDR values.
