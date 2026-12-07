@@ -7,11 +7,13 @@ Authors@R: c(
 Version: 0.0.1.0
 Encoding: UTF-8
 Config/roxygen2/version: 8.1.2
-Imports: 
+Imports:
     clusterProfiler,
     DESeq2,
     edgeR,
     enrichplot,
     ggplot2,
+    limma,
     openxlsx,
     org.Hs.eg.db
+biocViews:
