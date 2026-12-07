@@ -4,10 +4,12 @@
 \alias{plot_enrichment}
 \title{Visualization of enrichment results via dotplot and cnetplot}
 \usage{
-plot_enrichment(enrich_results)
+plot_enrichment(enrich_results, prefix = "enrichment")
 }
 \arguments{
 \item{enrich_results}{Output of run_go and run_kegg}
+
+\item{prefix}{Naming the files so they dont override}
 }
 \value{
 A list with two plots: dotplot and cnetplot

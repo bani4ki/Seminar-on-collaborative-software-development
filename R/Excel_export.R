@@ -9,5 +9,7 @@
 #' @examples
 #' export_degs(res$top, "DEG_table.xlsx")
 export_degs<- function(degs, file="DEG_table.xlsx"){
-  openxlsx::write.xlsx(degs,file)
+  dir.create("results", showWarnings = FALSE)
+  path<- file.path("results", file)
+  openxlsx::write.xlsx(degs,path)
 }
