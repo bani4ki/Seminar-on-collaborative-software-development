@@ -27,6 +27,7 @@ ImportCountData <- function(path_to_dataset, id_col = 'sample'){
 #' @examples 
 #' IdentifyDEGs("./data/E-MTAB-2523_sample table.txt", "./data/E-MTAB-2523.counts.txt")
 #' @import edgeR
+#' @import limma
 #' @export
 IdentifyDEGs <- function(path_to_samples, path_to_counts, logFC_threshold = 1, FDR_threshold = 0.05){
   samples = ImportCountData(path_to_samples)
