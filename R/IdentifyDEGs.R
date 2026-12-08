@@ -26,7 +26,8 @@ ImportCountData <- function(path_to_dataset, id_col = 'sample'){
 #' @param FDR_threshold FDR cutoff value for DEGs
 #' @return Dataframe of the DEGs before cutoff with their logFC, logCPM, F, PValue and FDR values.
 #' @examples 
-#' IdentifyDEGs("./data/E-MTAB-2523_sample table.txt", "./data/E-MTAB-2523.counts.txt")
+#' \dontrun{
+#' IdentifyDEGs("./data/E-MTAB-2523_sample table.txt", "./data/E-MTAB-2523.counts.txt")}
 #' @import edgeR
 #' @import limma
 #' @export

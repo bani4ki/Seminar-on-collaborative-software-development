@@ -4,7 +4,7 @@ Title: Package for Seminar on collaborative software development
 Authors@R: c(
     person("Yana", "Atanasova", role = c("aut", "cre"), email = "a24yanat@student.his.se"),
     person("Julia", "Hoffmann", role = "aut", email = "b24julho@student.his.se"))
-Describtion: Imports RNA-seq counts, identifies DEGs with edgeR and performs GO and KEGG
+Description: Imports RNA-seq counts, identifies DEGs with edgeR and performs GO and KEGG
     ORA with clusterProfiler. Results are exported to Excel and visualized as plot.
 Version: 0.0.1.0
 Encoding: UTF-8
