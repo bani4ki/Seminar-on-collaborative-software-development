@@ -5,7 +5,8 @@
 #' @param id_col Number of the column containing the gene IDs
 #' @return Dataframe of the counts information, factored for healthy/diseased and male/female, partially paired samples.
 #' @examples 
-#' ImportCountData("./data/E-MTAB-2523_sample table.txt")
+#' \dontrun{
+#' ImportCountData("./data/E-MTAB-2523_sample table.txt")}
 #' @export
 ImportCountData <- function(path_to_dataset, id_col = 'sample'){
   samples = read.delim(path_to_dataset)

@@ -5,7 +5,8 @@
 #' @param cpm_threshold CPM minimal threshold of gene counts to keep from raw counts
 #' @return Matrix with filtered genes and counts, with read IDs as rownames
 #' @examples 
-#' ImportFilter("../data/E-MTAB-2523.counts.txt")
+#' \dontrun{
+#' ImportFilter("../data/E-MTAB-2523.counts.txt")}
 #' @importFrom edgeR cpm
 #' @export
 ImportFilter <- function(path_to_dataset, cpm_threshold = 2) {
