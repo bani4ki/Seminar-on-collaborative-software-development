@@ -16,5 +16,6 @@ A table of gene names and their Entrez IDs
 It is necessary since the dataset uses gene symbols and KEGG analysis needs Entrez IDs
 }
 \examples{
-convert_ids(c("A1BG","A1CF")) 
+\dontrun{
+convert_ids(c("A1BG","A1CF"))}
 }

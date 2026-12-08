@@ -7,7 +7,8 @@
 #' @return The file path
 #' @export
 #' @examples
-#' export_degs(res$top, "DEG_table.xlsx")
+#' \dontrun{
+#' export_degs(res$top, "DEG_table.xlsx")}
 export_degs<- function(degs, file="DEG_table.xlsx"){
   dir.create("results", showWarnings = FALSE)
   path<- file.path("results", file)

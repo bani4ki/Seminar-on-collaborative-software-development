@@ -7,7 +7,8 @@
 #' @return An enrichResult object with the enriched GO terms
 #' @export
 #' @examples
-#' run_go(res$top$symbol, universe = res$all$symbol)
+#' \dontrun{
+#' run_go(res$top$symbol, universe = res$all$symbol)}
 run_go<-function(genes, universe){
   if (!is.character(genes)) stop("genes must be gene names as text")
   clusterProfiler::enrichGO(gene = genes, universe = universe,

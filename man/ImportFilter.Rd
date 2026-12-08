@@ -18,5 +18,6 @@ Matrix with filtered genes and counts, with read IDs as rownames
 Imports an RNA-seq dataset and filters low-expressed genes
 }
 \examples{
-ImportFilter("../data/E-MTAB-2523.counts.txt")
+\dontrun{
+ImportFilter("../data/E-MTAB-2523.counts.txt")}
 }

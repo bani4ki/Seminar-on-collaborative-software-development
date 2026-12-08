@@ -18,5 +18,6 @@ Dataframe of the counts information, factored for healthy/diseased and male/fema
 Imports an RNA-seq sample dataset and identifies groups within
 }
 \examples{
-ImportCountData("./data/E-MTAB-2523_sample table.txt")
+\dontrun{
+ImportCountData("./data/E-MTAB-2523_sample table.txt")}
 }

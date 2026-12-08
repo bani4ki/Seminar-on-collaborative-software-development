@@ -27,5 +27,6 @@ Dataframe of the DEGs before cutoff with their logFC, logCPM, F, PValue and FDR 
 Creates a dataframe of the top differentially expressed genes regarding logFC and FDR
 }
 \examples{
-IdentifyDEGs("./data/E-MTAB-2523_sample table.txt", "./data/E-MTAB-2523.counts.txt")
+\dontrun{
+IdentifyDEGs("./data/E-MTAB-2523_sample table.txt", "./data/E-MTAB-2523.counts.txt")}
 }

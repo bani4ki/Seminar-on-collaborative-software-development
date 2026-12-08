@@ -18,5 +18,6 @@ The file path
 This function saves the table of differentially expressed genes as an Excel file
 }
 \examples{
-export_degs(res$top, "DEG_table.xlsx")
+\dontrun{
+export_degs(res$top, "DEG_table.xlsx")}
 }

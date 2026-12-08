@@ -18,5 +18,6 @@ An enrichResult object with the enriched GO terms
 Used to find biological processes that are over represented among a list of genes
 }
 \examples{
-run_go(deg$SYMBOL, universe = res$SYMBOL)
+\dontrun{
+run_go(res$top$symbol, universe = res$all$symbol)}
 }

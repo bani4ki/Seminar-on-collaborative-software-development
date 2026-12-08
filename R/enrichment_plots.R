@@ -7,8 +7,9 @@
 #' @return A list with two plots: dotplot and cnetplot
 #' @export
 #' @examples
+#' \dontrun{
 #' plots<-plot_enrichment(go, prefix="GO")
-#' plots$dotplot
+#' plots$dotplot}
 plot_enrichment <-function(enrich_results, prefix = "enrichment"){
   dot<-enrichplot::dotplot(enrich_results)
   cnet<-enrichplot::cnetplot(enrich_results)
