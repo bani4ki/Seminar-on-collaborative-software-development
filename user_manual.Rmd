@@ -1,0 +1,87 @@
+---
+title: 'Seminar package: user manual'
+author: "Julia Hoffmann, Yana Atanasova"
+date: "2026-12-08"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(message = FALSE, warnings = FALSE)
+devtools::load_all()
+```
+
+# Introduction
+
+The **Seminar** package performs enrichment analysis on RNA-seq count data. It imports and filters low expressed genes to find differentially expressed genes (DEGs) between carcinoma and normal samples with edgeR. It then tests which GO processes and KEGG pathways are over represented among DEGs.As output, it saves into a "results" folder the DEGs as an excel file as well as dotplots and cnetplots of GO and KEGG as png.
+
+Workflow:
+1. 'IdentifyDEGs()' - imports and filters the data, then runs the DE analysis
+2. 'export_degs()' - saves the DEG table to Excel
+3. 'run_go()' and run_kegg() - enrichment analysis
+4. 'plot_enrichment()' - dotplot and cnetplot
+
+# Installation
+
+```{r, eval=FALSE}
+install.packages(c("BiocManager", "remotes"))
+BiocManager::install(c("edgeR","limma","clusterProfiler","enrichplot",
+                       "org.Hs.eg.db"))
+remotes::install_github("bani4ki/Seminar-on-collaborative-software-development")
+library(Seminar)
+```
+
+# Input data
+**Count table** with gene symbols in the first column, then raw counts per sample
+**Sample table** columns 'sample','individual','sex' and 'disease' ('normal' or 'carcinoma')
+
+Example dataset: E-MTAB-2523, 18 colorectal samples (12 carcinoma, 6 normal) from 12 patients.
+
+# Differential expression
+'IdentifyDEGs()' returns a list: 'all' for every tested genes and 'top' (DEGs with logFC > 1 and FDR < 0.05)
+
+Replace the file paths below with the location of the count table and sample table on yout own computer
+```{r}
+res<- IdentifyDEGs("Files/Canvas/E-MTAB-2523_sample table.txt", 
+                   "Files/Canvas/E-MTAB-2523.counts.txt")
+nrow(res$all)
+nrow(res$top)
+head(res$top)
+```
+
+# Export to Excel
+Saves the DEG table in a results folder
+```{r}
+export_degs(res$top)
+```
+
+# GO enrichment
+```{r}
+go<-run_go(res$top$symbol, universe = res$all$symbol)
+head(as.data.frame(go)[,c("Description","Count","p.adjust")], 10)
+```
+
+#KEGG enrichment
+Gene symbols are converted to Entrez IDs with 'convert_ids()' first.
+```{r}
+kegg <- run_kegg(res$top$symbol, universe = res$all$symbol)
+head(as.data.frame(kegg)[, c("Description","Count","p.adjust")], 10)
+```
+
+#Plots
+Plots are shown and also saved as PNG files in results for both GO and KEGG enrichment analysis
+-**Dotplot** one row per term, x=share of DEGs, size=gene count, colour=adjusted p-value
+-**Cnetplot** network linking terms to their genes
+```{r}
+go_plots<-plot_enrichment(go, prefix="GO")
+go_plots$dotplot
+go_plots$cnetplot
+```
+```{r}
+kegg_plots<-plot_enrichment(kegg, prefix="KEGG")
+kegg_plots$dotplot
+kegg_plots$cnetplot
+```
+
+#Output
+The results folder contains DEG_table.xlsx and the PNG plots.
+Help for each function ?IdentifyDEGs, ?run_go, ?plot_enrichment etc.
