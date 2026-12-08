@@ -18,6 +18,7 @@ A list with two plots: dotplot and cnetplot
 This function creates a dotplot and cnetplot from GO and KEGG enrichment results
 }
 \examples{
-plots<-plot_enrichment(go)
-plots$dotplot
+\dontrun{
+plots<-plot_enrichment(go, prefix="GO")
+plots$dotplot}
 }

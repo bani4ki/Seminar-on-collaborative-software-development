@@ -19,5 +19,6 @@ Finds KEGG pathways that are over represented among a list of genes
 Gene symbols are converted to Entrez Ids first because KEGG requires them
 }
 \examples{
-run_kegg(deg$SYMBOL, universe = res$SYMBOL)
+\dontrun{
+run_kegg(res$top$symbol, universe = res$all$symbol)}
 }
