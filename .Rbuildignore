@@ -1,2 +1,6 @@
 ^.*\.Rproj$
 ^\.Rproj\.user$
+^user_manual\.Rmd$
+^user_manual\.html$
+^Files$
+^results$
